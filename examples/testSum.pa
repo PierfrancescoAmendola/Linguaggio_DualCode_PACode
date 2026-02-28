@@ -1,0 +1,52 @@
+// Test somma/sum di array
+
+show "=== TEST SOMMA ARRAY ==="
+show ""
+
+// Test 1: Somma tutti gli elementi (EN)
+show "--- Test 1: sum elements of array ---"
+declare array numbers = [10, 20, 30, 40, 50]
+show "Array: " + numbers
+declare float total = sum elements of numbers
+show "Sum of all elements: " + total
+show ""
+
+// Test 2: Somma tutti gli elementi (IT)
+show "--- Test 2: somma elementi di array ---"
+declare array valori = [5, 15, 25, 35]
+show "Array: " + valori
+declare float totale = somma elementi di valori
+mostra "Somma di tutti elementi: " + totale
+show ""
+
+// Test 3: Somma elementi specifici (EN) - usa elemento singolo come test
+show "--- Test 3: sum specific single element ---"
+declare array scores = [100, 85, 90, 95, 80]
+show "Array: " + scores
+declare float result = sum element 2 of scores
+show "Sum of element 2: " + result
+show ""
+
+// Test 4: Somma elementi specifici (IT)
+show "--- Test 4: somma elementi specifici ---"
+declare array voti = [28, 29, 27, 30]
+show "Array: " + voti
+declare float sommaParziale = somma elemento 1 di voti
+mostra "Somma elemento 1: " + sommaParziale
+show ""
+
+// Test 5: Show sum directly (mostra il risultato direttamente)
+show "--- Test 5: show sum directly ---"
+declare array prices = [9.99, 15.50, 24.99]
+show "Prices: " + prices
+show "Total price: " + sum elements of prices
+show ""
+
+// Test 6: Sum in expression (usa somma in un'espressione)
+show "--- Test 6: sum in expression ---"
+declare array data = [2, 4, 6, 8]
+declare float doubled = sum elements of data * 2
+show "Sum doubled: " + doubled
+show ""
+
+show "=== FINE TEST ==="

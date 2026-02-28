@@ -1,0 +1,118 @@
+// Esempio Completo - Complete Example
+// Programma che combina tutte le features di DualCode
+
+show "=== Programma Completo DualCode ==="
+show ""
+
+// 1. Variabili e tipi
+declare int age = 25
+declare float height = 1.75
+declare string name = "Pier"
+declare boolean isStudent = true
+
+show "Nome: " + name
+show "Età: " + age
+show "Altezza: " + height
+
+// 2. Condizioni
+if age is greater than 18 then:
+{
+    show name + " è maggiorenne"
+}
+else:
+{
+    show name + " è minorenne"
+}
+
+// 3. Array
+declare array grades = [28, 30, 27, 29, 30]
+show "Voti: " + grades
+
+// Calcolo media
+declare int sum = 0
+declare int count = 5
+
+for i from 0 to 4 step 1:
+{
+    declare int grade = grades[i]
+    sum = sum + grade
+}
+
+declare float average = sum / count
+show "Media voti: " + average
+
+// 4. Funzioni
+function isEven(n):
+{
+    declare int remainder = n - (n / 2) * 2
+    if remainder == 0 then:
+    {
+        return true
+    }
+    else:
+    {
+        return false
+    }
+}
+
+function isPrime(n):
+{
+    if n is less than 2 then:
+    {
+        return false
+    }
+    
+    for i from 2 to n - 1 step 1:
+    {
+        declare int remainder = n - (n / i) * i
+        if remainder == 0 then:
+        {
+            return false
+        }
+    }
+    
+    return true
+}
+
+// 5. Loop con funzioni
+show ""
+show "Numeri pari da 0 a 20:"
+for num from 0 to 20 step 1:
+{
+    declare boolean even = isEven(num)
+    if even then:
+    {
+        show num
+    }
+}
+
+show ""
+show "Numeri primi da 0 a 30:"
+for num from 0 to 30 step 1:
+{
+    declare boolean prime = isPrime(num)
+    if prime then:
+    {
+        show num
+    }
+}
+
+// 6. Manipolazione array avanzata
+show ""
+show "Aggiungiamo altri voti:"
+append 26 to grades
+append 29 to grades
+insert 30 at index 0 in grades
+
+show "Voti aggiornati: " + grades
+
+// 7. Contatori e increment
+declare int counter = 0
+while counter is less than 5 do:
+{
+    show "Counter: " + counter
+    increment counter by 1
+}
+
+show ""
+show "=== Programma Completato con Successo! ✓ ==="

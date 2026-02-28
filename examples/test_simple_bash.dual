@@ -1,0 +1,8 @@
+// Test bash block semplice
+
+bash:
+{
+    echo "Test 1"
+}
+
+show "After bash"

@@ -1,0 +1,15 @@
+// Test due bash blocks
+
+bash:
+{
+    echo "Block 1"
+}
+
+show "Between blocks"
+
+bash:
+{
+    echo "Block 2"
+}
+
+show "After all blocks"

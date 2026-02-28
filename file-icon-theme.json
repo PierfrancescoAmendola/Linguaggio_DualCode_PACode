@@ -1,0 +1,14 @@
+{
+  "iconDefinitions": {
+    "dual-file-icon": {
+      "iconPath": "./file-icon.svg"
+    }
+  },
+  "fileExtensions": {
+    "dual": "dual-file-icon"
+  },
+  "file": "dual-file-icon",
+  "languageIds": {
+    "dualcode": "dual-file-icon"
+  }
+}

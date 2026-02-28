@@ -1,0 +1,44 @@
+// Codice Misto IT/EN - Mixed Language Code
+// DualCode v1.0 permette di mescolare italiano e inglese!
+
+// Italiano
+dichiara intero x = 10
+dichiara intero y = 20
+
+// English
+declare int z = 30
+
+// Mixed
+se x is less than y allora:
+{
+    mostra "x è minore di y"
+}
+
+// Array con nomi italiani e keywords inglese
+declare array numeri = [1, 2, 3, 4, 5]
+aggiungi 6 a numeri
+show numeri
+
+// Loop italiano
+per i da 0 a 5 passo 1:
+{
+    mostra "Numero: " + numeri[i]
+}
+
+// Function con nome italiano e keyword inglese  
+function somma(a, b):
+{
+    ritorna a + b
+}
+
+declare int risultato = somma(x, y)
+show "Il risultato è: " + risultato
+
+// While misto
+mentre z is greater than 0 fai:
+{
+    mostra z
+    decrement z by 3
+}
+
+mostra "Finito! 🎉"

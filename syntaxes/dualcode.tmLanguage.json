@@ -1,0 +1,229 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "DualCode",
+  "scopeName": "source.dual",
+  "fileTypes": [
+    "dual",
+    "dc",
+    "pa"
+  ],
+  "foldingStartMarker": "\\{\\s*$",
+  "foldingEndMarker": "^\\s*\\}",
+  "patterns": [
+    {
+      "include": "#bash-blocks"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "bash-blocks": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.bash.dual",
+          "contentName": "source.shell",
+          "begin": "\\b(bash_code|codice_bash):",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control"
+            }
+          },
+          "end": "\\b(end_bash|fine_bash)\\b",
+          "endCaptures": {
+            "1": {
+              "name": "keyword.control"
+            }
+          },
+          "patterns": [
+            {
+              "include": "source.shell"
+            },
+            {
+              "include": "#bash-keywords"
+            },
+            {
+              "include": "#strings"
+            },
+            {
+              "include": "#comments"
+            }
+          ]
+        }
+      ]
+    },
+    "bash-keywords": {
+      "patterns": [
+        {
+          "name": "variable",
+          "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*|\\$\\{[^}]+\\}|\\$[0-9]|\\$\\*|\\$@|\\$#|\\$\\?|\\$-|\\$\\$|\\$!",
+          "comment": "Bash variables - azzurro"
+        },
+        {
+          "name": "constant",
+          "match": "-[a-zA-Z0-9]+",
+          "comment": "Bash flags and options (-p, -e, -x, etc)"
+        },
+        {
+          "name": "support.function",
+          "match": "\\b(echo|printf|read|test|true|false|source|eval|exec|trap|let|time|command|builtin|enable|disable|cd|pwd|ls|cat|grep|sed|awk|sort|uniq|find|xargs|cut|paste|diff|patch|tar|zip|gzip|chmod|chown|mount|umount|ps|kill|jobs|fg|bg|wait|sleep|date|cal|locate|which|whereis|file|head|tail|wc|cmp)\\b",
+          "comment": "Bash built-in commands and utilities"
+        },
+        {
+          "name": "keyword",
+          "match": "\\b(if|then|else|elif|fi|for|in|while|until|do|done|case|esac|select|function|return|exit|break|continue|shift|local|export|readonly|declare|typeset|unset|set|shopt)\\b",
+          "comment": "Bash control keywords"
+        },
+        {
+          "name": "keyword.operator",
+          "match": "\\[|\\]|\\[\\[|\\]\\]|\\(|\\)|&&|\\|\\||!|==|!=|=~|-eq|-ne|-lt|-le|-gt|-ge|-a|-o|-z|-n|-d|-f|-r|-w|-x|-e|-s",
+          "comment": "Bash operators"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.dual",
+          "match": "//.*$",
+          "comment": "Single-line comments"
+        },
+        {
+          "name": "comment.block.dual",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "comment": "Multi-line comments"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.dual",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.dual",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.dual",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.dual",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.dual",
+          "match": "\\b\\d+\\.\\d+([eE][+-]?\\d+)?\\b",
+          "comment": "Floating point numbers"
+        },
+        {
+          "name": "constant.numeric.integer.dual",
+          "match": "\\b\\d+\\b",
+          "comment": "Integer numbers"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.dual",
+          "match": "\\b(declare|dichiara|initialize|inizializza|if|se|then|allora|else|altrimenti|while|mentre|for|foreach|da|to|a|do|finche|in|dentro|break|continua|continue|return|ritorna|function|funzione|show|mostra|print|stampa|input|leggi|read|loop|ciclo|through|scorri|until|fino|each|ogni|system|sistema|bash|bash_code|codice_bash|end_bash|fine_bash)\\b",
+          "comment": "Control flow and declaration keywords (IT/EN)"
+        },
+        {
+          "name": "keyword.operator.dual",
+          "match": "\\b(and|e|or|o|not|non|true|vero|false|falso)\\b",
+          "comment": "Logical operators (IT/EN)"
+        },
+        {
+          "name": "keyword.operator.comparison.dual",
+          "match": "\\b(is|è|equal|uguale|equals|different|diverso|greater|than|maggiore|di|less|minore)\\b",
+          "comment": "Verbal comparison keywords (IT/EN)"
+        },
+        {
+          "name": "keyword.other.dual",
+          "match": "\\b(append|aggiungi|insert|inserisci|remove|rimuovi|len|lunghezza|size|dimensione|length|first|primo|last|ultimo|of|element|elemento|elements|elementi|how|quanti|many|molti|at|alla|index|posizione|in|current|elemento_corrente|item|position|sum|somma|all|tutti|the|gli|le)\\b",
+          "comment": "Array operation keywords (IT/EN)"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.dual",
+          "match": "\\b(int|integer|intero|float|decimal|decimale|string|text|testo|boolean|bool|booleano|array|lista|void|vuoto)\\b",
+          "comment": "Type keywords (IT/EN)"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.dual",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\\s*\\()",
+          "comment": "Function calls"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.dual",
+          "match": "(\\+|-|\\*|/|%|==|!=|<|>|<=|>=|=|\\+=|-=|\\*=|/=)",
+          "comment": "Arithmetic and assignment operators"
+        },
+        {
+          "name": "keyword.operator.dual",
+          "match": "(&&|\\|\\||!)",
+          "comment": "Logical operators"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.dual",
+          "match": "[,;:]"
+        },
+        {
+          "name": "punctuation.bracket.dual",
+          "match": "[\\(\\)\\[\\]\\{\\}]"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+// Sequenza di Fibonacci in DualCode v1.0
+// Calcola i primi N numeri della sequenza di Fibonacci
+
+declare int n = 15
+show "Calcoliamo i primi " + n + " numeri di Fibonacci:"
+
+declare int a = 0
+declare int b = 1
+
+show a
+show b
+
+for i from 2 to n step 1:
+{
+    declare int next = a + b
+    show next
+    
+    a = b
+    b = next
+}
+
+show "Completato!"

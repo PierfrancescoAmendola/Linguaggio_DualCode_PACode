@@ -1,0 +1,24 @@
+// Test Bash Block Syntax Highlighting
+
+show "Esempio blocco bash con syntax highlighting"
+
+declare string valore
+valore = "si"
+
+bash_code:
+    if [ "$valore" == "si" ]; then
+        echo "Questo è bash puro"
+        show "Questo è DualCode dentro bash"
+    fi
+    
+    for i in 1 2 3; do
+        echo "Numero: $i"
+    done
+
+show "Fine blocco bash - questo è di nuovo DualCode normale"
+
+declare int x = 10
+if x > 5 then:
+{
+    mostra "x è maggiore di 5"
+}

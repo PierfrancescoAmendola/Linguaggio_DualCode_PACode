@@ -1,0 +1,61 @@
+// Demo completa: mixing Dual syntax with pure bash blocks
+// Questo esempio mostra come combinare la sintassi Dual con bash puro
+
+// ===== Parte 1: Dual classico =====
+declare string nome = "Mario"
+declare int età = 25
+
+show "Nome:"
+show nome
+show "Età:"
+show età
+
+// ===== Parte 2: Bash puro per operazioni di sistema =====
+bash:
+{
+    echo "=== Sistema Info ===" 
+    echo "User: $USER"
+    echo "PWD: $PWD"
+    uname -s
+}
+
+// ===== Parte 3: Bash con if/else =====
+bash:
+{
+    if [ -d "/tmp" ]; then
+        echo "/tmp exists"
+    else
+        echo "/tmp does not exist"
+    fi
+}
+
+// ===== Parte 4: Loop in Dual =====
+declare array numeri = [10, 20, 30]
+loop through numeri
+do
+    show current
+done
+
+// ===== Parte 5: Loop in Bash =====
+bash:
+{
+    echo "Bash loop:"
+    for i in 1 2 3; do
+        echo "Number: $i"
+    done
+}
+
+// ===== Parte 6: Bash con pipes e redirection =====
+bash:
+{
+    echo "Creating test file..."
+    echo -e "line1\nline2\nline3" > /tmp/dual_test.txt
+    
+    echo "File content:"
+    cat /tmp/dual_test.txt
+    
+    echo "Cleaning up..."
+    rm -f /tmp/dual_test.txt
+}
+
+show "Program completed!"

@@ -1,0 +1,36 @@
+// Esempi di Array in DualCode
+// Operazioni complete su array
+
+// Dichiarazione array
+declare array numbers = [10, 20, 30, 40, 50]
+show "Array iniziale:"
+show numbers
+
+// Append
+append 60 to numbers
+show "Dopo append 60:"
+show numbers
+
+// Insert
+insert 25 at index 2 in numbers
+show "Dopo insert 25 alla posizione 2:"
+show numbers
+
+// Remove
+remove element at 0 from numbers
+show "Dopo remove elemento alla posizione 0:"
+show numbers
+
+// Array access
+declare int first = numbers[0]
+declare int last = numbers[5]
+
+show "Primo elemento: " + first
+show "Ultimo elemento: " + last
+
+// Iterazione su array
+show "Tutti gli elementi:"
+for i from 0 to 5 step 1:
+{
+    show numbers[i]
+}

@@ -1,0 +1,21 @@
+// Test system commands
+show "===== System Commands Demo ====="
+
+show "--- Listing files ---"
+system "ls -la examples/*.dual"
+
+show ""
+show "--- Creating and removing files ---"
+sistema "touch /tmp/test_dual.txt"
+bash "echo 'Hello from Dual!' > /tmp/test_dual.txt"
+
+show ""
+show "--- Reading file content ---"
+system "cat /tmp/test_dual.txt"
+
+show ""
+show "--- Cleanup ---"
+sistema "rm /tmp/test_dual.txt"
+
+show ""
+show "===== Demo Complete ====="

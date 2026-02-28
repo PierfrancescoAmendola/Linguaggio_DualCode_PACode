@@ -1,0 +1,51 @@
+show "Ciao come ti chiami?"
+declare string nome
+read nome
+
+declare array nomi = ["Mario", "Luigi"]
+dichiara array arrayAnni = []
+declare array numeri = [1,2,3,4,9]
+
+append nome to nomi
+
+show first element of nomi
+
+mostra "quanti anni hai?"
+dichiara int anni
+leggi anni
+
+se anni is greater than  5 then: 
+{
+    append anni to arrayAnni
+    show arrayAnni
+}
+altrimenti: 
+{
+    mostra "sei troppo piccolo!!!"
+}
+
+// function Prova(nome):
+// {
+//     if nome is equal to "Mario" then:
+//     {
+//         show "è mario"
+//     }
+// }
+
+// Prova(nome)
+
+// for i from 0 to length of nomi step 1:
+// {
+//     show nomi[i]
+// }
+
+
+// scorri numeri fino alla posizione 2:
+// {
+//     if current is equal to 2 then:
+//     {
+//         show current
+//     }
+// }
+
+show somma tutti gli elementi di numeri

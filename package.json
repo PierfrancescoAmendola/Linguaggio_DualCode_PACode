@@ -1,0 +1,74 @@
+{
+  "name": "dualcode",
+  "displayName": "DualCode",
+  "description": "Syntax highlighting and support for DualCode (bilingual programming language)",
+  "version": "1.0.0",
+  "publisher": "DualCode",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/dualcode"
+  },
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "keywords": [
+    "dualcode",
+    "dual",
+    "bilingual",
+    "educational",
+    "italian",
+    "english"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "dualcode",
+        "aliases": [
+          "DualCode",
+          "dualcode"
+        ],
+        "extensions": [
+          ".dual",
+          ".dc",
+          ".pa"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dualcode",
+        "scopeName": "source.dual",
+        "path": "./syntaxes/dualcode.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dualcode",
+        "path": "./snippets/dualcode.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "dualcode-icons",
+        "label": "DualCode File Icons",
+        "path": "./file-icon-theme.json"
+      }
+    ]
+  },
+  "activationEvents": [
+    "onLanguage:dualcode"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "vscode": "^1.1.37"
+  }
+}

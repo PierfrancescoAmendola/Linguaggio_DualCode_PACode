@@ -1,0 +1,9 @@
+// Hello World in DualCode v1.0
+// Il primo programma per imparare DualCode!
+
+show "Hello, World! 🌍"
+show "Ciao, Mondo! 🇮🇹"
+
+// Variabili
+declare string name = "Pierfrancesco"
+show "Benvenuto, " + name + "!"

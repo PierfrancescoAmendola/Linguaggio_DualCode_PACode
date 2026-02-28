@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Background with subtle gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F8FAFC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E2E8F0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E3A8A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E40AF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="128" height="128" rx="16" fill="url(#bgGradient)"/>
+  
+  <!-- Main D shape with duality concept -->
+  <g transform="translate(64, 64)">
+    <!-- Outer D shape -->
+    <path d="M -20 -35 L -20 35 L 5 35 C 25 35 35 25 35 10 C 35 5 34 0 32 -5 C 35 -10 35 -15 35 -20 C 35 -30 25 -35 5 -35 Z" 
+          fill="url(#dGradient)" stroke="none"/>
+    
+    <!-- Inner cutout - creates the D hollow part -->
+    <path d="M -8 -23 L -8 23 L 5 23 C 18 23 23 18 23 10 C 23 8 22.5 5 21 2 C 22.5 -1 23 -4 23 -10 C 23 -18 18 -23 5 -23 Z" 
+          fill="#F8FAFC" stroke="none"/>
+    
+    <!-- Duality symbol - two mirrored curved lines inside the D -->
+    <path d="M 0 -15 Q 8 -10 8 0 Q 8 10 0 15" 
+          fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 16 -15 Q 8 -10 8 0 Q 8 10 16 15" 
+          fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- Small dots for additional duality representation -->
+    <circle cx="8" cy="-18" r="2" fill="#22D3EE"/>
+    <circle cx="8" cy="18" r="2" fill="#22D3EE"/>
+  </g>
+  
+  <!-- .dual label at bottom -->
+  <text x="64" y="115" font-family="system-ui, -apple-system, sans-serif" 
+        font-size="12" font-weight="600" fill="#475569" text-anchor="middle">.dual</text>
+</svg>

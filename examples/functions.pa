@@ -1,0 +1,56 @@
+// Esempi di Funzioni in DualCode v1.0
+// Definizione e chiamata di funzioni
+
+// Funzione semplice
+function greet(name):
+{
+    show "Ciao, " + name + "!"
+}
+
+greet("Mario")
+greet("Luigi")
+
+// Funzione con calcolo
+function sum(a, b):
+{
+    return a + b
+}
+
+declare int x = 10
+declare int y = 20
+declare int result = sum(x, y)
+show "La somma di " + x + " e " + y + " è " + result
+
+// Funzione più complessa
+function max(a, b):
+{
+    if a is greater than b then:
+    {
+        return a
+    }
+    else:
+    {
+        return b
+    }
+}
+
+declare int maximum = max(42, 17)
+show "Il massimo è: " + maximum
+
+// Funzione fattoriale (ricorsiva)
+function factorial(n):
+{
+    if n is less than 2 then:
+    {
+        return 1
+    }
+    else:
+    {
+        declare int sub = n - 1
+        declare int subFactorial = factorial(sub)
+        return n * subFactorial
+    }
+}
+
+declare int fact5 = factorial(5)
+show "Fattoriale di 5: " + fact5

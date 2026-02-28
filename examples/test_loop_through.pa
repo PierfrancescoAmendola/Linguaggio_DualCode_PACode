@@ -1,0 +1,22 @@
+// Test "loop through array" syntax
+declare array fruits = ["apple", "banana", "cherry", "date", "elderberry"]
+
+show "Using loop through:"
+loop through fruits:
+{
+    show "---"
+}
+
+show "---"
+show "Using loop through with limit:"
+loop through fruits until position 3:
+{
+    show "---"
+}
+
+show "---"
+show "Italian version - scorri array:"
+loop through fruits:
+{
+    show "fruit"
+}

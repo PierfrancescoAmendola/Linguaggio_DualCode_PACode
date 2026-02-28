@@ -1,0 +1,12 @@
+show "Testing pure bash code block"
+
+declare string valore
+
+bash_code:
+
+    echo "Questo è codice bash puro"
+    echo "Hello from bash!"
+
+end_bash
+
+show "Fine del blocco bash"

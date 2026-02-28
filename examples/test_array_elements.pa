@@ -1,0 +1,19 @@
+// Test array element access
+declare array numbers = [10, 20, 30, 40, 50]
+
+show "Array:"
+show numbers
+
+show "First element:"
+show first element of numbers
+
+show "Last element:"
+show last element of numbers
+
+// Italian version
+show "---"
+show "Primo elemento:"
+show primo elemento of numbers
+
+show "Ultimo elemento:"
+show ultimo elemento of numbers

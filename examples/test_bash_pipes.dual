@@ -1,0 +1,9 @@
+// Test bash con pipes e caratteri speciali
+
+bash:
+{
+    echo "Line 1" | cat
+    echo "Testing pipes"
+}
+
+show "Test completed"

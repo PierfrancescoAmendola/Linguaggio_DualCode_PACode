@@ -1,0 +1,30 @@
+// Test array length and loop
+declare array numbers = [10, 20, 30, 40, 50]
+
+show "Array:"
+show numbers
+
+show "Length of array:"
+show length of numbers
+
+show "Loop for each element:"
+for i from 0 to length of numbers step 1:
+{
+    show numbers[i]
+}
+
+show "---"
+show "Italian version:"
+show "Lunghezza array:"
+show lunghezza di numbers
+
+show "Ciclo per quanti elementi:"
+for i from 0 to size di numbers step 1:
+{
+    show numbers[i]
+}
+
+// Using the verbal form
+show "---"
+show "How many elements:"
+show how many elements of numbers

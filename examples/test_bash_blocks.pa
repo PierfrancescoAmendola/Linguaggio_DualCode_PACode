@@ -1,0 +1,41 @@
+// Test per bash_code blocchi
+// Dimostra come usare codice bash puro dentro dual
+
+// Blocco bash semplice con if
+bash:
+{
+    echo "Benvenuto ai blocchi bash!"
+}
+
+// Blocco bash con variabili e comandi
+bash:
+{
+    nome="Mario"
+    if [ "$nome" == "Mario" ]; then
+        echo "Ciao Mario!"
+    fi
+}
+
+// Blocco bash con loops
+bash:
+{
+    for i in 1 2 3 4 5; do
+        echo "Numero: $i"
+    done
+}
+
+// Blocco bash con file operations
+bash:
+{
+    echo "Questo è un file di test" > /tmp/test.txt
+    cat /tmp/test.txt
+}
+
+// Mescolare comandi Dual e bash
+declare int x = 42
+show x
+
+bash:
+{
+    echo "Valore finale: 42"
+}

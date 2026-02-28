@@ -1,0 +1,26 @@
+show "Questa è la dimostrazione del mio linguaggio"
+
+mostra "Se vuoi sapere di più premi si"
+declare string valore
+read valore 
+
+dichiara array parole = [] 
+aggiungi "ciao" in parole
+
+if valore is equal to "si" then:
+{
+    bash_code:
+        echo "ecco la potenza del linguaggio"
+        echo "ho unito italiano, inglese e bash insieme"
+        echo ""
+        read -p "Dimmi come ti chiami: " nome
+        echo "Il tuo nome è: $nome però chiudi la bocca che sennò cade la bava"
+    end_bash
+    
+    show parole
+}
+altrimenti:
+{
+    print "sei un coglione"
+}
+
