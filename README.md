@@ -1,16 +1,172 @@
-# 🌐 DualCode - Linguaggio Bilingue per l'Insegnamento
+# 🌐 DualCode & PACode - Linguaggi Bilingue per l'Insegnamento
 
-**DualCode** è un linguaggio di programmazione didattico che supporta sintassi in **Italiano** e **Inglese**, anche mescolate nello stesso script.
+**DualCode** e **PACode** sono linguaggi di programmazione didattici che supportano sintassi in **Italiano** e **Inglese**, anche mescolate nello stesso script. DualCode permette inoltre l'integrazione di comandi Bash per operazioni avanzate.
 
-## 🚀 Esecuzione Rapida
+---
+
+## 📦 Requisiti di Sistema
+
+- **Python 3.8+** (richiesto)
+- **Git** (per clonare il repository)
+- **VS Code** (opzionale, per syntax highlighting)
+- **Sistema Operativo**: macOS, Linux o Windows (con WSL)
+
+---
+
+## 🔧 Installazione Completa
+
+### 1. Installa Python
+
+**macOS**:
+```bash
+# Verifica se Python è già installato
+python3 --version
+
+# Se non installato, installa con Homebrew
+brew install python3
+```
+
+**Linux (Ubuntu/Debian)**:
+```bash
+sudo apt update
+sudo apt install python3 python3-pip
+```
+
+**Windows**:
+- Scarica Python da [python.org](https://www.python.org/downloads/)
+- Durante l'installazione, seleziona "Add Python to PATH"
+
+### 2. Clona il Repository
 
 ```bash
-# Esegui l'interprete con gli esempi integrati
-python3 dualcode_interpreter.py
+# Clona il progetto da GitHub
+git clone https://github.com/PierfrancescoAmendola/Linguaggio_DualCode_PACode.git
 
-# Esegui un file DualCode
-python3 -c "from dualcode_interpreter import run_dualcode; run_dualcode(open('esempio.dc').read())"
+# Entra nella directory
+cd Linguaggio_DualCode_PACode
 ```
+
+### 3. Rendi Eseguibili gli Script
+
+```bash
+# Rendi eseguibili gli interpreti
+chmod +x dual pa install.sh
+```
+
+### 4. (Opzionale) Installa l'Estensione VS Code
+
+```bash
+# Esegui lo script di installazione automatica
+./install.sh
+```
+
+Questo installerà:
+- ✅ Syntax highlighting per file `.dual`, `.dc` e `.pa`
+- ✅ Icone personalizzate per i file
+- ✅ Snippet di codice
+- ✅ Configurazione del linguaggio
+
+---
+
+## 🚀 Come Eseguire i Programmi
+
+### Eseguire File DualCode (.dual o .dc)
+
+```bash
+# Sintassi base
+./dual nome_file.dual
+
+# Esempi pratici
+./dual examples/hello.dual
+./dual examples/fibonacci.dual
+./dual examples/sorting.dual
+```
+
+### Eseguire File PACode (.pa)
+
+```bash
+# Sintassi base
+./pa nome_file.pa
+
+# Esempi pratici
+./pa examples/hello.pa
+./pa examples/arrays.pa
+./pa examples/functions.pa
+```
+
+### Dalla Directory Corrente
+
+Se sei già nella cartella `examples/`:
+```bash
+cd examples
+../dual fibonacci.dual
+../pa fibonacci.pa
+```
+
+### Esecuzione Diretta con Python
+
+Se preferisci non usare gli script wrapper:
+```bash
+# DualCode/PACode
+python3 src/main.py nome_file.dual
+python3 src/main.py nome_file.pa
+
+# Con percorso assoluto
+python3 src/main.py /percorso/completo/file.dual
+```
+
+---
+
+## 🎯 Primi Passi - Quick Start
+
+### 1. Crea il Tuo Primo Programma
+
+Crea un file chiamato `hello.pa`:
+
+```dualcode
+# Mio primo programma
+dichiara string nome = "Mario"
+mostra "Ciao, " + nome + "!"
+
+declare int età = 20
+se età > 18 allora: {
+    print "Sei maggiorenne"
+}
+```
+
+### 2. Eseguilo
+
+```bash
+./pa hello.pa
+```
+
+**Output**:
+```
+Ciao, Mario!
+Sei maggiorenne
+```
+
+### 3. Esplora gli Esempi
+
+Il repository include molti esempi nella cartella `examples/`:
+
+```bash
+# Esempio di array
+./pa examples/arrays.pa
+
+# Fibonacci
+./dual examples/fibonacci.dual
+
+# Funzioni
+./pa examples/functions.pa
+
+# Integrazione Bash (solo DualCode)
+./dual examples/bash_mixed_demo.dual
+```
+
+---
+
+## 🚀 Esecuzione Rapida
 
 ## 📚 Sintassi del Linguaggio
 
@@ -226,54 +382,170 @@ ripeti fino a quando countdown è minore di 0 {
 mostra "Partenza! 🚀"
 ```
 
-## 🔧 Uso Avanzato dell'Interprete
+---
 
-### Modalità Debug
-```python
-from dualcode_interpreter import run_dualcode
+## ✅ Verifica dell'Installazione
 
-code = """
-declare int x = 10
-mostra x
-"""
+Dopo l'installazione, verifica che tutto funzioni correttamente:
 
-# Esegui con debug attivo
-run_dualcode(code, debug=True)
+```bash
+# Verifica Python
+python3 --version
+# Output atteso: Python 3.8.x o superiore
+
+# Verifica che gli script siano eseguibili
+ls -la dual pa
+# Dovrebbero avere il flag 'x' (eseguibile)
+
+# Testa un programma di esempio
+./dual examples/hello.dual
+
+# Se tutto funziona, vedrai l'output del programma!
 ```
 
-Output:
+### Script di Verifica Automatica
+
+```bash
+# Esegui lo script di verifica
+./verify-setup.sh
 ```
-=== FASE 1: LEXING ===
-Token(DECLARE, declare)
-Token(INT, int)
-...
 
-=== FASE 2: PARSING ===
-AST costruito con 2 statement
+Questo controllerà:
+- ✅ Python installato e versione corretta
+- ✅ Script eseguibili
+- ✅ File sorgente presenti
+- ✅ Estensione VS Code (se installata)
 
-=== FASE 3: ESECUZIONE ===
-10
+---
 
-=== VARIABILI FINALI ===
-x = 10
+## 🐛 Risoluzione Problemi
+
+### Errore: "Permission denied"
+
+```bash
+# Soluzione: rendi eseguibili gli script
+chmod +x dual pa
+```
+
+### Errore: "python3: command not found"
+
+```bash
+# macOS
+brew install python3
+
+# Linux
+sudo apt install python3
+```
+
+### Errore: "No such file or directory"
+
+Assicurati di:
+1. Essere nella directory del progetto
+2. Usare il percorso corretto del file
+
+```bash
+# Controlla dove sei
+pwd
+
+# Vai nella directory del progetto
+cd /percorso/verso/Linguaggio_DualCode_PACode
+
+# Poi esegui
+./dual examples/hello.dual
+```
+
+### L'estensione VS Code non funziona
+
+```bash
+# Reinstalla l'estensione
+./install.sh
+
+# Oppure riavvia VS Code
+# Comando: Cmd+Q (macOS) o chiudi e riapri
+```
+
+---
+
+## 🔧 Uso Avanzato
+
+### Esecuzione Diretta dei Moduli Python
+
+```bash
+# Esegui l'interprete con opzioni avanzate
+python3 -m src.main examples/fibonacci.dual
+
+# Con percorsi relativi
+python3 src/main.py ./mio_programma.pa
 ```
 
 ### Integrazione in Python
-```python
-from dualcode_interpreter import Lexer, Parser, Interpreter
 
-# Compila ed esegui
-code = 'dichiara int x = 42\nmostra x'
+Puoi importare e usare l'interprete nei tuoi progetti Python:
+
+```python
+import sys
+sys.path.append('./src')
+
+from lexer import Lexer
+from parser import Parser
+from interpreter import Interpreter
+
+# Codice DualCode/PACode
+code = """
+dichiara int x = 42
+mostra x
+"""
+
+# Esegui
 lexer = Lexer(code)
 tokens = lexer.tokenize()
 parser = Parser(tokens)
 ast = parser.parse()
 interpreter = Interpreter()
-interpreter.run(ast)
+result = interpreter.interpret(ast)
 
-# Accedi alle variabili
-print(interpreter.variables['x'])  # 42
-print(interpreter.output)  # ['42']
+print("Esecuzione completata!")
+```
+
+### Debug e Analisi
+
+```bash
+# Aggiungi print statements nel codice sorgente
+# Modifica src/interpreter.py per vedere il flusso di esecuzione
+
+# Oppure usa il debugger Python
+python3 -m pdb src/main.py examples/test.pa
+```
+
+---
+
+## 📁 Struttura del Progetto
+
+```
+Linguaggio_DualCode_PACode/
+├── dual                    # Script per eseguire file DualCode
+├── pa                      # Script per eseguire file PACode  
+├── install.sh             # Installa estensione VS Code
+├── verify-setup.sh        # Verifica installazione
+├── src/                   # Codice sorgente interprete
+│   ├── main.py           # Entry point
+│   ├── lexer.py          # Analizzatore lessicale
+│   ├── parser.py         # Parser
+│   ├── interpreter.py    # Interprete
+│   ├── type_checker.py   # Type checker
+│   └── ...
+├── examples/              # Programmi di esempio
+│   ├── hello.dual
+│   ├── fibonacci.pa
+│   ├── arrays.pa
+│   └── ...
+├── docs/                  # Documentazione
+│   ├── GRAMMAR.md
+│   ├── LANGUAGE_SPEC.md
+│   └── ...
+├── syntaxes/             # Syntax highlighting
+│   └── dualcode.tmLanguage.json
+└── README.md             # Questo file
 ```
 
 ## 📋 Messaggi di Errore Didattici
@@ -297,16 +569,164 @@ y = y / 0
 ```
 ❌ `Errore di Esecuzione: Divisione per zero!`
 
+---
+
+## 📚 Programmi di Esempio Disponibili
+
+Nel repository troverai molti esempi nella cartella `examples/`:
+
+### Esempi Base
+- **hello.pa / hello.dual** - Il classico "Hello World"
+- **testSum.pa** - Somma di numeri
+- **arrays.pa** - Operazioni con array
+
+### Esempi Intermedi
+- **fibonacci.pa / fibonacci.dual** - Sequenza di Fibonacci
+- **sorting.pa / sorting.dual** - Algoritmi di ordinamento
+- **functions.pa / functions.dual** - Definizione e uso di funzioni
+
+### Esempi Avanzati
+- **complete.pa / complete.dual** - Programma completo con tutte le funzionalità
+- **bash_mixed_demo.dual** - Integrazione DualCode + Bash
+- **test_bash_blocks.dual** - Blocchi Bash avanzati
+
+### Come Usare gli Esempi
+
+```bash
+# Naviga nella cartella esempi
+cd examples
+
+# Esegui un esempio
+../dual fibonacci.dual
+../pa arrays.pa
+
+# Oppure dalla directory principale
+./dual examples/complete.dual
+```
+
+---
+
+## 💡 Esempi di Codice Utili
+
+### Esempio 1: Calcolatrice Semplice
+
+```dualcode
+dichiara int a = 15
+dichiara int b = 7
+
+mostra "Somma: " + (a + b)
+mostra "Differenza: " + (a - b)
+mostra "Prodotto: " + (a * b)
+mostra "Divisione: " + (a / b)
+```
+
+**Esegui**: Salva come `calc.pa` e esegui con `./pa calc.pa`
+
+### Esempio 2: Controllo Età
+
+```dualcode
+dichiara int età = 0
+mostra "Inserisci la tua età:"
+leggi età
+
+se età >= 18 allora: {
+    stampa "Puoi votare!"
+}
+altrimenti: {
+    mostra "Devi aspettare ancora " + (18 - età) + " anni"
+}
+```
+
+### Esempio 3: Tabellina
+
+```dualcode
+declare int numero = 5
+declare int i = 1
+
+ripeti 10 volte {
+    mostra numero + " x " + i + " = " + (numero * i)
+    i = i + 1
+}
+```
+
+### Esempio 4: DualCode con Bash
+
+```dualcode
+mostra "File nella directory corrente:"
+
+bash {
+    ls -la
+}
+
+dichiara string output = ""
+bash {
+    output=$(date)
+    echo "La data di oggi è: $output"
+}
+```
+
+---
+
+## ❓ FAQ - Domande Frequenti
+
+### Ho bisogno di IDE specifici?
+
+No! Puoi usare qualsiasi editor di testo. VS Code è consigliato per il syntax highlighting, ma non è obbligatorio.
+
+### Posso mixare italiano e inglese?
+
+Sì! Puoi usare parole chiave italiane e inglesi nello stesso programma:
+
+```dualcode
+initialize int x = 10
+se x > 5 then: {
+    print "Funziona!"
+}
+```
+
+### Funziona su Windows?
+
+Sì, ma è consigliato usare **WSL (Windows Subsystem for Linux)** per la migliore esperienza, specialmente per i blocchi Bash in DualCode.
+
+### Come aggiorno il progetto?
+
+```bash
+cd Linguaggio_DualCode_PACode
+git pull origin main
+```
+
+### Posso contribuire al progetto?
+
+Assolutamente! Fai una fork del repository, apporta le modifiche e crea una Pull Request su GitHub.
+
+---
+
 ## 🛣️ Roadmap Futuri Sviluppi
 
-- [ ] Accesso agli elementi array: `lista[0]`
-- [ ] Funzioni definite dall'utente
+- ✅ Supporto bilingue Italiano/Inglese
+- ✅ Array e operazioni
+- ✅ Funzioni personalizzate
+- ✅ Integrazione Bash (DualCode)
+- ✅ Type checking statico
+- [ ] Accesso elementi array con indice: `lista[0]`
 - [ ] For-each per array
 - [ ] Boolean type esplicito
-- [ ] Operatori logici (and, or, not)
-- [ ] Modulo/resto (%)
+- [ ] Operatori logici (`and`, `or`, `not`)
+- [ ] Modulo/resto (`%`)
 - [ ] Import/export moduli
 - [ ] REPL interattivo
+- [ ] Debugger integrato
+
+---
+
+## 🌐 Collegamenti
+
+- **Repository GitHub**: [Linguaggio_DualCode_PACode](https://github.com/PierfrancescoAmendola/Linguaggio_DualCode_PACode.git)
+- **Documentazione Completa**: Vedi cartella `docs/`
+- **Grammatica Formale**: `docs/GRAMMAR.md`
+- **Specifiche del Linguaggio**: `docs/LANGUAGE_SPEC.md`
+
+---
 
 ## 📄 Licenza
 
@@ -314,8 +734,33 @@ Progetto didattico open source - Usa liberamente per l'insegnamento!
 
 ## 👨‍💻 Autore
 
-Interprete creato per facilitare l'apprendimento della programmazione attraverso un linguaggio naturale e intuitivo.
+**Pierfrancesco Amendola**
+
+Interpreti creati per facilitare l'apprendimento della programmazione attraverso linguaggi naturali e intuitivi.
+
+---
+
+## 🤝 Contribuire
+
+Contributi benvenuti! Per contribuire:
+
+1. Fai una fork del progetto
+2. Crea un branch per la tua feature (`git checkout -b feature/NuovaFeature`)
+3. Commit le modifiche (`git commit -m 'Aggiunta NuovaFeature'`)
+4. Push al branch (`git push origin feature/NuovaFeature`)
+5. Apri una Pull Request
+
+---
+
+## 📞 Supporto
+
+Per problemi o domande:
+- Apri una **Issue** su GitHub
+- Consulta la documentazione in `docs/`
+- Controlla gli esempi in `examples/`
 
 ---
 
 **Buon coding! 🚀**
+
+*Impara a programmare nel modo più naturale possibile.*
